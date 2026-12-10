@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+group = 'de.teutonstudio'
+version = '0.1.4'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+def dh = providers.gradleProperty('dhJar').map { files(it) }
+def trees = providers.gradleProperty('dynamicTreesJar').map { files(it) }
+dependencies {
+    implementation(dh.isPresent() ? dh.get() : 'maven.modrinth:uCdwusMi:NDESCE0g')
+    implementation(trees.isPresent() ? trees.get() : 'maven.modrinth:vdjF5PL5:G4uJ0UA0')
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation files(sourceSets.main.compileClasspath)
+    testRuntimeOnly files(sourceSets.main.runtimeClasspath)
+}
+
+tasks.test { useJUnitPlatform() }
+
+neoForge {
+    version = '21.1.251'
+    mods { dhdtcompat { sourceSet sourceSets.main } }
+    runs {
+        client {
+            client()
+            gameDirectory = project.file(providers.gradleProperty('compatRunDir').getOrElse('run/client'))
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

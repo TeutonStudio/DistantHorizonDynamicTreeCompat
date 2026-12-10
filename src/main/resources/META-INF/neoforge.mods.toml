@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="dhdtcompat"
+version="0.1.4"
+displayName="DistantHorizon DynamicTree Compat"
+authors="TeutonStudio"
+description="Connected Dynamic Trees branches in Distant Horizons LODs."
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="dhdtcompat.mixins.json"
+
+[[dependencies.dhdtcompat]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.dhdtcompat]]
+modId="distanthorizons"
+type="required"
+versionRange="[3.4.0,3.4.2)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.dhdtcompat]]
+modId="dynamictrees"
+type="required"
+versionRange="[1.7.0],[1.7.2]"
+ordering="AFTER"
+side="CLIENT"

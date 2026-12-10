@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.teutonstudio.dhdtcompat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "de.teutonstudio.dhdtcompat.mixin.CompatibilityPlugin",
+  "client": ["BranchTextureAccess", "ModelBakingAccess", "RenderAtlasAccess", "TreeModelDataMixin", "WoodTextureMixin", "RenderRegistryMixin", "ColumnModelMixin", "TrunkColumnMixin", "BranchVerticalBudgetMixin", "BarkVertexMixin", "TerrainShaderMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
