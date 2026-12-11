@@ -2,7 +2,7 @@
 
 DistantHorizon DynamicTree Compat stellt Stämme, Äste und Wurzeln von Dynamic Trees in den Fernansichten von Distant Horizons dar. Die Mod ist für Minecraft 1.21.1 mit NeoForge und Java 21 ausgelegt.
 
-[Wiki](https://github.com/TeutonStudio/DistantHorizonDynamicTreeCompat/wiki) · [Fehler melden](https://github.com/TeutonStudio/DistantHorizonDynamicTreeCompat/issues)
+[Dokumentation](docs/README.md) · [Fehler melden](https://github.com/TeutonStudio/DistantHorizonDynamicTreeCompat/issues)
 
 ## Installation
 
